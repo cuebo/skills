@@ -12,9 +12,9 @@
 ## 编写和发布
 
 1. 在自己的公开 GitHub 仓库中新建 Skill 目录，例如 `my-skill/`；也可以直接在本仓库新建一级目录。
-2. 在目录根部写 `SKILL.md`。首部必须有 `name` 和 `description`，其中 `name` 是小写字母、数字、连字符组成的稳定 ID，且与目录名一致；`description` 是 Agent 在列表和提示中看到的简短用途。
+2. 在目录根部写 `SKILL.md`。首部必须有 `name` 和 `description`，其中 `name` 是小写字母、数字、连字符组成的稳定 ID，且与目录名一致；`description` 是 Agent 在列表和提示中看到的简短用途。建议填写 `version`（例如 `1.0.0`），发布新版本时递增；商店据此提示升级。
 3. 需要补充材料时放进 `references/`；需要脚本时放进 `scripts/`。`SKILL.md` 可引用这些相对路径。不要把密钥或个人数据提交到仓库。
-4. 外部 Skill 在 [`external-skills.json`](external-skills.json) 登记 `id`、`name`、`description`、`fileCount` 和 `sourceURL`。`sourceURL` 指向 `https://github.com/owner/repo/tree/branch/my-skill`，也可以是公开的 HTTPS ZIP 链接；App 当前不支持私有仓库凭据或带斜杠的分支名。内部 Skill 无需登记该文件。
+4. 外部 Skill 在 [`external-skills.json`](external-skills.json) 登记 `id`、`name`、`description`、`fileCount` 和 `sourceURL`。若上游 `SKILL.md` 有版本号，可同时登记相同的 `version`。`sourceURL` 指向 `https://github.com/owner/repo/tree/branch/my-skill`，也可以是公开的 HTTPS ZIP 链接；App 当前不支持私有仓库凭据或带斜杠的分支名。内部 Skill 无需登记该文件。
 5. 运行 `python3 scripts/generate-index.py` 更新列表，再运行 `python3 scripts/generate-index.py --check` 检查。
 
 ```text

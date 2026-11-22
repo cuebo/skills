@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.json"
 EXTERNAL = ROOT / "external-skills.json"
 VALID_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+VALID_VERSION = re.compile(r"[0-9]+(?:\.[0-9]+){0,2}\Z")
 
 
 def metadata(path):
@@ -26,15 +27,18 @@ def metadata(path):
             fields[key.strip()] = value.strip().strip('"\'')
     skill_id = fields.get("name", "")
     description = fields.get("description", "")
+    version = fields.get("version")
     if not VALID_ID.fullmatch(skill_id) or skill_id != path.parent.name or not description:
         raise ValueError(f"invalid name or description: {path}")
-    return skill_id, fields.get("title") or skill_id.replace("-", " ").title(), description
+    if version is not None and (len(version) > 32 or not VALID_VERSION.fullmatch(version)):
+        raise ValueError(f"invalid version: {path}")
+    return skill_id, fields.get("title") or skill_id.replace("-", " ").title(), description, version
 
 
 def build():
     entries = {}
     for manifest in sorted(ROOT.glob("*/SKILL.md")):
-        skill_id, title, description = metadata(manifest)
+        skill_id, title, description, version = metadata(manifest)
         files = [path for path in manifest.parent.rglob("*") if path.is_file()]
         if len(files) > 64:
             raise ValueError(f"too many files: {manifest.parent}")
@@ -45,12 +49,17 @@ def build():
             "path": manifest.parent.name,
             "fileCount": len(files),
         }
+        if version is not None:
+            entries[skill_id]["version"] = version
     external = json.loads(EXTERNAL.read_text(encoding="utf-8"))
     for item in external["skills"]:
         skill_id = item["id"]
         source = item["sourceURL"]
         if not VALID_ID.fullmatch(skill_id) or not source.startswith("https://"):
             raise ValueError(f"invalid external Skill: {skill_id}")
+        version = item.get("version")
+        if version is not None and (not isinstance(version, str) or len(version) > 32 or not VALID_VERSION.fullmatch(version)):
+            raise ValueError(f"invalid external Skill version: {skill_id}")
         if skill_id in entries:
             local = entries[skill_id]
             if any(local[key] != item[key] for key in ("name", "description", "fileCount")):

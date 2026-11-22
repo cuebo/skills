@@ -1,6 +1,7 @@
 ---
 name: screenshot-device-frame
 description: 把手机/平板截图套进 iPhone、iPad、MacBook 机壳，生成 App Store 预览图或社媒配图。当用户要给截图加苹果手机外壳、做带设备的展示图、或需要透明/渐变背景的成品图时使用。
+version: 1.0.0
 ---
 
 # 截图套设备外壳
