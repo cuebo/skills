@@ -4,10 +4,10 @@
     {
       "id": "deep-research",
       "name": "Deep Research",
-      "description": "对复杂问题开展多轮资料研究：拆解问题、查找并核对一手来源、交叉验证关键结论，形成带来源和不确定性说明的研究报告。适用于深度调研、技术或产品比较、方案评估和需要证据链的决策。",
+      "description": "Use when the user needs multi-source research with citation tracking, evidence persistence, and structured report generation. Triggers on \"deep research\", \"comprehensive analysis\", \"research report\", \"compare X vs Y\", \"analyze trends\", or \"state of the art\". Not for simple lookups, debugging, or questions answerable with 1-2 searches.",
       "path": "deep-research",
-      "fileCount": 1,
-      "version": "1.0.0"
+      "fileCount": 24,
+      "version": "2.3.1"
     },
     {
       "id": "pdf",

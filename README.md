@@ -7,7 +7,7 @@
 | Skill | 用途 |
 | --- | --- |
 | [`pdf`](https://github.com/anthropics/skills/tree/main/skills/pdf) | Anthropic 的 PDF 处理 Skill；读取、创建、填写和整理 PDF |
-| [`deep-research`](deep-research/) | 深度研究复杂问题，核对来源、交叉验证并形成带证据的报告 |
+| [`deep-research`](deep-research/) | 基于 [199 Biotechnologies 原版](https://github.com/199-biotechnologies/claude-deep-research-skill)的兼容版；多来源研究、证据记录和报告校验 |
 | [`screenshot-device-frame`](screenshot-device-frame/) | 把手机/平板截图套进 iPhone、iPad、MacBook 机壳，生成 App Store 预览图或社媒配图 |
 
 ## 编写和发布
@@ -27,8 +27,8 @@ my-skill/
     └── helper.sh
 ```
 
-App 会逐个下载目录内的文件并检查路径、数量和 `SKILL.md`。安装 Skill 不会运行脚本；Agent 只在启用该 Skill 后收到其元信息，需要正文时才调用 `skill_load`。如果 Skill 需要浏览器、插件、日历等能力，请在正文中写明前提和调用方式，仍以用户当前启用的能力和授权为准。
+App 会下载并检查 Skill 文件的路径、数量和 `SKILL.md`。安装 Skill 不会运行脚本；Agent 只在启用该 Skill 后收到其元信息，需要正文时才调用 `skill_load`。如果 Skill 需要浏览器、插件、日历等能力，仍以用户当前启用的能力和授权为准。
 
-`index.json` 中的 `sourceURL` 优先于 `path`。纯外部 Skill 可以只提供 `sourceURL`，无需复制文件到这里。PDF Skill 的文件和许可条款由 [Anthropic 原仓库](https://github.com/anthropics/skills/tree/main/skills/pdf)维护。
+`index.json` 中的 `sourceURL` 优先于 `path`。纯外部 Skill 可以只提供 `sourceURL`，无需复制文件到这里。PDF Skill 的文件和许可条款由 [Anthropic 原仓库](https://github.com/anthropics/skills/tree/main/skills/pdf)维护。Deep Research 基于 [199 Biotechnologies 原仓库](https://github.com/199-biotechnologies/claude-deep-research-skill)，适配和来源信息见 [`UPSTREAM.md`](deep-research/UPSTREAM.md)。
 
 Skill 已安装后可以在「我的 Skill」中查看文件。仓库发布更新时，当前版本不会自动覆盖用户的本地修改。

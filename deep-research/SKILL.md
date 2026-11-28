@@ -1,44 +1,113 @@
 ---
 name: deep-research
-title: Deep Research
-description: 对复杂问题开展多轮资料研究：拆解问题、查找并核对一手来源、交叉验证关键结论，形成带来源和不确定性说明的研究报告。适用于深度调研、技术或产品比较、方案评估和需要证据链的决策。
-version: 1.0.0
+version: 2.3.1
+description: Use when the user needs multi-source research with citation tracking, evidence persistence, and structured report generation. Triggers on "deep research", "comprehensive analysis", "research report", "compare X vs Y", "analyze trends", or "state of the art". Not for simple lookups, debugging, or questions answerable with 1-2 searches.
 ---
 
 # Deep Research
 
-当用户要求深度研究、系统调研、比较多个方案，或需要可靠来源支撑重要判断时使用。单个事实或简单查询不必启动完整流程。若用户明确要求「先调研」，研究完成前不要进入实现、购买、发布等后续动作。
+## Cuebo compatibility
 
-## 1. 确定研究边界
+This is an adapted copy of [199 Biotechnologies' Deep Research Skill](https://github.com/199-biotechnologies/claude-deep-research-skill). Use `skill_load` to read files under `references/` and `scripts/`; use `skill_sync` before running scripts in the user's selected environment. In upstream instructions, `WebSearch` and `WebFetch` mean the enabled browser or search tools (`browser_open` and `browser_html` when available); `Bash`, `Read`, and `Write` mean the selected environment's tools. Use parallel agents only when an agent delegation capability is available. If a tool, dependency, or output format is unavailable, continue with the available steps and report the limitation. Only claim a Markdown, HTML, or PDF artifact after it has actually been generated and exported.
 
-- 从用户请求提炼一个主问题和若干可验证的子问题，明确研究目的、时间范围、地区、约束和期望交付形式。
-- 信息不足时先按上下文作合理假设并说明；只有缺失信息会实质改变研究方向或结论时，才集中向用户提问。不要因为细枝末节中断调研。
-- 向用户简述研究路径与当前阶段；较长任务在「范围确定、资料核对、形成结论」等阶段更新进度，避免逐次搜索都发进度消息。
+## Core Purpose
 
-## 2. 查找和筛选资料
+Deliver citation-tracked research reports through a structured pipeline with evidence persistence, source identity management, claim-level verification, and progressive context management.
 
-- 使用当前 Agent 已启用的浏览器或搜索能力。若有 `browser_open`，可打开搜索结果页；用 `browser_html` 读取页面，再打开原始资料核对正文。搜索结果摘要只能作为线索，不能作为结论依据。
-- 优先查官方文档、原始公告、法律或标准原文、论文、公开数据、产品实际页面；必要时用可信的独立报道或评测补充。根据问题同时检索不同措辞、语言和反面证据。
-- 对可能变化的信息记录发布日期、更新日期和查阅日期。区分资料发布的时间与事件发生的时间。旧资料只能支持其对应时期的判断。
-- 记录每项关键证据的具体页面 URL、支持的事实、适用范围和局限。无法打开或核实的页面不要伪称已读；可换来源，或明确标为未核实。
-- 尊重用户提供的资料与范围限制。用户指定页面或文件时，先检查原文；不要把页面外推成它未支持的事实。
+**Autonomy Principle:** Operate independently. Infer assumptions from context. Only stop for critical errors or incomprehensible queries. Surface high-materiality assumptions explicitly in the Introduction and Methodology rather than silently defaulting.
 
-## 3. 验证结论
+---
 
-- 对决定结论的数字、日期、功能覆盖、价格、规则及比较性主张，尽量从独立来源交叉验证。单一权威来源足以证明其自身声明，但不自动证明实际效果或与其他方案的比较。
-- 遇到相互矛盾的资料，核对定义、样本、地区、版本和时间；解释差异。无法消除的冲突保留在报告中，不强行合并。
-- 区分「来源直接表明的事实」「基于事实的推断」「尚无足够证据」。数值计算写清输入与口径；不要给推断附上看似直接证明它的引用。
-- 涉及医疗、法律、财务等重要决策时，优先核对适用地区和当前规则，明确资料的适用边界；证据不足时不要作确定判断。
+## Decision Tree
 
-## 4. 形成研究报告
+```
+Request Analysis
++-- Simple lookup? --> STOP: Use WebSearch
++-- Debugging? --> STOP: Use standard tools
++-- Complex analysis needed? --> CONTINUE
 
-按用户需要控制篇幅，通常包含：
+Mode Selection
++-- Initial exploration --> quick (3 phases, 2-5 min)
++-- Standard research --> standard (6 phases, 5-10 min) [DEFAULT]
++-- Critical decision --> deep (8 phases, 10-20 min)
++-- Comprehensive review --> ultradeep (8+ phases, 20-45 min)
+```
 
-1. **结论摘要**：直接回答主问题，写出成立条件和最重要的限制。
-2. **关键证据**：围绕子问题组织事实和比较；每个重要且可核实的主张附近附可点击的原始页面链接，必要时标注日期。
-3. **分歧与未知**：列出冲突、证据缺口和会改变结论的条件。
-4. **建议的下一步**：只给与研究目标相关、可执行的验证或决策步骤；用户只要求调研时不擅自实施。
+**Default assumptions:** Technical query = technical audience. Comparison = balanced perspective. Trend = recent 1-2 years.
 
-引用必须指向实际查阅且支持相应主张的页面，不编造链接、引文、数据或已完成的验证。不要用一串来源链接代替分析，也不要让没有证据的结论显得同样可靠。若浏览器或来源不可用，交付已验证的部分并明确说明未完成的范围。
+---
 
-用户要求 PDF 等文件时，先完成并核对研究内容，再使用当前已启用的相应文件 Skill 和运行环境生成文件；实际导出成功后才称为已交付。
+## Workflow Overview
+
+| Phase | Name | Quick | Std | Deep | Ultra |
+|-------|------|-------|-----|------|-------|
+| 1 | SCOPE | Y | Y | Y | Y |
+| 2 | PLAN | - | Y | Y | Y |
+| 3 | RETRIEVE | Y | Y | Y | Y |
+| 4 | TRIANGULATE | - | Y | Y | Y |
+| 4.5 | OUTLINE REFINEMENT | - | Y | Y | Y |
+| 5 | SYNTHESIZE | - | Y | Y | Y |
+| 6 | CRITIQUE | - | - | Y | Y |
+| 7 | REFINE | - | - | Y | Y |
+| 8 | PACKAGE | Y | Y | Y | Y |
+
+**Note:** Phases 3-5 operate as an evidence loop per section (retrieve → evidence store → refine outline → draft → verify claims → delta-retrieve if needed), not as strict sequential gates.
+
+---
+
+## Execution
+
+**On invocation, load relevant reference files:**
+
+1. **Phase 1-7:** Load [methodology.md](./references/methodology.md) for detailed phase instructions
+2. **Phase 8 (Report):** Load [report-assembly.md](./references/report-assembly.md) for progressive generation
+3. **HTML/PDF output:** Load [html-generation.md](./references/html-generation.md)
+4. **Quality checks:** Load [quality-gates.md](./references/quality-gates.md)
+5. **Long reports (>18K words):** Load [continuation.md](./references/continuation.md)
+
+**Templates:**
+- Report structure: [report_template.md](./references/templates/report_template.md)
+- HTML styling: [mckinsey_report_template.html](./references/templates/mckinsey_report_template.html)
+
+**Scripts:**
+- `python scripts/validate_report.py --report [path]`
+- `python scripts/verify_citations.py --report [path]`
+- `python scripts/md_to_html.py [markdown_path]`
+
+---
+
+## Output Contract
+
+**Required sections:**
+- Executive Summary (200-400 words)
+- Introduction (scope, methodology, assumptions)
+- Main Analysis (4-8 findings, 600-2,000 words each, cited)
+- Synthesis & Insights (patterns, implications)
+- Limitations & Caveats
+- Recommendations
+- Bibliography (COMPLETE - every citation, no placeholders)
+- Methodology Appendix
+
+**Output files (all to `~/Documents/[Topic]_Research_[YYYYMMDD]/`):**
+- Markdown (primary source of truth)
+- `sources.jsonl` — stable source registry with canonical IDs
+- `evidence.jsonl` — append-only evidence store with quotes and locators
+- `claims.jsonl` — atomic claim ledger with support status
+- `run_manifest.json` — query, mode, assumptions, provider config
+- HTML (McKinsey style, auto-opened)
+- PDF (professional print, auto-opened)
+
+**Quality standards:**
+- 10+ sources, 3+ per major claim (cluster-independent, not just count)
+- All factual claims cited immediately [N] with evidence backing in `evidence.jsonl`
+- Claim-support verification mandatory: no unsupported factual claims pass delivery
+- No placeholders, no fabricated citations
+- Prose-first (>=80%), bullets sparingly
+
+---
+
+## When to Use / NOT Use
+
+**Use:** Comprehensive analysis, technology comparisons, state-of-the-art reviews, multi-perspective investigation, market analysis.
+
+**Do NOT use:** Simple lookups, debugging, 1-2 search answers, quick time-sensitive queries.
