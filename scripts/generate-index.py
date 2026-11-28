@@ -42,6 +42,12 @@ def build():
         files = [path for path in manifest.parent.rglob("*") if path.is_file()]
         if len(files) > 64:
             raise ValueError(f"too many files: {manifest.parent}")
+        for path in files:
+            relative = path.relative_to(manifest.parent)
+            if path.is_symlink() or len(relative.parts) > 5:
+                raise ValueError(f"unsupported Skill path: {path}")
+            if relative.parts[0] in {"SKILL.md", "references", "scripts"} and path.stat().st_size > 256_000:
+                raise ValueError(f"Skill text file too large: {path}")
         entries[skill_id] = {
             "id": skill_id,
             "name": title,

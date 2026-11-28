@@ -6,7 +6,11 @@
 
 | Skill | 用途 |
 | --- | --- |
-| [`pdf`](https://github.com/anthropics/skills/tree/main/skills/pdf) | Anthropic 的 PDF 处理 Skill；读取、创建、填写和整理 PDF |
+| [`pptx`](pptx/) | 演示文稿的阅读、制作、修改及渲染检查；改编自 Anthropic |
+| [`pdf`](pdf/) | PDF 阅读、整理、OCR 与表单处理；改编自 Anthropic |
+| [`docx`](docx/) | Word 文档的创建、修改、批注及版式检查；改编自 Anthropic |
+| [`xlsx`](xlsx/) | 电子表格处理、公式重算与结果检查；改编自 Anthropic |
+| [`doc-coauthoring`](doc-coauthoring/) | 方案、PRD 和规格说明的协作写作与读者检查；借鉴 Anthropic 工作流 |
 | [`deep-research`](deep-research/) | 基于 [199 Biotechnologies 原版](https://github.com/199-biotechnologies/claude-deep-research-skill)的兼容版；多来源研究、证据记录和报告校验 |
 | [`screenshot-device-frame`](screenshot-device-frame/) | 把手机/平板截图套进 iPhone、iPad、MacBook 机壳，生成 App Store 预览图或社媒配图 |
 
@@ -29,6 +33,8 @@ my-skill/
 
 App 会下载并检查 Skill 文件的路径、数量和 `SKILL.md`。安装 Skill 不会运行脚本；Agent 只在启用该 Skill 后收到其元信息，需要正文时才调用 `skill_load`。如果 Skill 需要浏览器、插件、日历等能力，仍以用户当前启用的能力和授权为准。
 
-`index.json` 中的 `sourceURL` 优先于 `path`。纯外部 Skill 可以只提供 `sourceURL`，无需复制文件到这里。PDF Skill 的文件和许可条款由 [Anthropic 原仓库](https://github.com/anthropics/skills/tree/main/skills/pdf)维护。Deep Research 基于 [199 Biotechnologies 原仓库](https://github.com/199-biotechnologies/claude-deep-research-skill)，适配和来源信息见 [`UPSTREAM.md`](deep-research/UPSTREAM.md)。
+`index.json` 中的 `sourceURL` 优先于 `path`。纯外部 Skill 可以只提供 `sourceURL`，无需复制文件到这里。PPTX、PDF、DOCX、XLSX 适配版保留了 Anthropic 的脚本和 Apache-2.0 许可证，出处和改动记录位于各 Skill 的 `references/upstream.md`；上游原版技术说明位于 `references/upstream-guide.md`，以各 Skill 的 `SKILL.md` 中 cuebo 运行方式为准。协作文档 Skill 借鉴上游流程并重写了入口。Deep Research 基于 [199 Biotechnologies 原仓库](https://github.com/199-biotechnologies/claude-deep-research-skill)，适配和来源信息见 [`UPSTREAM.md`](deep-research/UPSTREAM.md)。
+
+上述办公 Skill 需按用户选定的运行环境检查 Python、Node、LibreOffice 等依赖。商店可安装并读取 Skill，不代表任一环境都能直接执行所有脚本。完成文件后应通过 `export_file` 导入 App 产物库；多环境时使用目标环境对应的工具。
 
 Skill 已安装后可以在「我的 Skill」中查看文件。仓库发布更新时，当前版本不会自动覆盖用户的本地修改。

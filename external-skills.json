@@ -1,11 +1,3 @@
 {
-  "skills": [
-    {
-      "id": "pdf",
-      "name": "PDF",
-      "description": "读取、提取、合并、拆分、创建、填写和 OCR 处理 PDF 文件。",
-      "fileCount": 12,
-      "sourceURL": "https://github.com/anthropics/skills/tree/main/skills/pdf"
-    }
-  ]
+  "skills": []
 }

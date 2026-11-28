@@ -10,11 +10,36 @@
       "version": "2.3.1"
     },
     {
+      "id": "doc-coauthoring",
+      "name": "协作文档写作",
+      "description": "与用户协作完成方案、PRD、技术规格和决策文档；收集上下文、分段撰写、审阅并验证读者能理解。",
+      "path": "doc-coauthoring",
+      "fileCount": 2,
+      "version": "1.0.0"
+    },
+    {
+      "id": "docx",
+      "name": "Word 文档",
+      "description": "创建、阅读、编辑和校验 DOCX、DOTX Word 文档；适用于报告、方案、合同批注和正式排版。",
+      "path": "docx",
+      "fileCount": 63,
+      "version": "1.0.0"
+    },
+    {
       "id": "pdf",
-      "name": "PDF",
-      "description": "读取、提取、合并、拆分、创建、填写和 OCR 处理 PDF 文件。",
-      "fileCount": 12,
-      "sourceURL": "https://github.com/anthropics/skills/tree/main/skills/pdf"
+      "name": "PDF 文档",
+      "description": "阅读、提取、创建、合并、拆分、填写和 OCR 处理 PDF；按实际运行环境选择工具并核验成品。",
+      "path": "pdf",
+      "fileCount": 14,
+      "version": "1.0.0"
+    },
+    {
+      "id": "pptx",
+      "name": "PPTX 演示文稿",
+      "description": "创建、阅读或修改 PowerPoint 演示文稿，并检查内容、文件结构和页面效果；适用于 PPTX、POTX、幻灯片和演示稿任务。",
+      "path": "pptx",
+      "fileCount": 60,
+      "version": "1.0.0"
     },
     {
       "id": "screenshot-device-frame",
@@ -22,6 +47,14 @@
       "description": "把手机/平板截图套进 iPhone、iPad、MacBook 机壳，生成 App Store 预览图或社媒配图。当用户要给截图加苹果手机外壳、做带设备的展示图、或需要透明/渐变背景的成品图时使用。",
       "path": "screenshot-device-frame",
       "fileCount": 7,
+      "version": "1.0.0"
+    },
+    {
+      "id": "xlsx",
+      "name": "Excel 表格",
+      "description": "读取、清洗、创建和编辑 XLSX、XLSM、CSV、TSV 表格，处理公式、格式与图表并核验结果。",
+      "path": "xlsx",
+      "fileCount": 6,
       "version": "1.0.0"
     }
   ]
