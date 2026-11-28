@@ -2,6 +2,14 @@
   "schemaVersion": 1,
   "skills": [
     {
+      "id": "deep-research",
+      "name": "Deep Research",
+      "description": "对复杂问题开展多轮资料研究：拆解问题、查找并核对一手来源、交叉验证关键结论，形成带来源和不确定性说明的研究报告。适用于深度调研、技术或产品比较、方案评估和需要证据链的决策。",
+      "path": "deep-research",
+      "fileCount": 1,
+      "version": "1.0.0"
+    },
+    {
       "id": "pdf",
       "name": "PDF",
       "description": "读取、提取、合并、拆分、创建、填写和 OCR 处理 PDF 文件。",
