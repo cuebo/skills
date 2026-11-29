@@ -13,6 +13,8 @@
 | [`doc-coauthoring`](doc-coauthoring/) | 方案、PRD 和规格说明的协作写作与读者检查；借鉴 Anthropic 工作流 |
 | [`deep-research`](deep-research/) | 基于 [199 Biotechnologies 原版](https://github.com/199-biotechnologies/claude-deep-research-skill)的兼容版；多来源研究、证据记录和报告校验 |
 | [`screenshot-device-frame`](screenshot-device-frame/) | 把手机/平板截图套进 iPhone、iPad、MacBook 机壳，生成 App Store 预览图或社媒配图 |
+| [Drama Skills](https://github.com/zenstory-ai/drama-skills) | 12 个短剧 Skill，涵盖项目、剧本、设定、提示词、素材生成、剪辑和审查；MIT 许可证 |
+| [shuohao-skills](https://github.com/eternityspring/shuohao-skills) | 7 个短剧 Skill，涵盖小说改编、角色、美术、剧本、站位、分镜和角色参考图；Apache-2.0 许可证 |
 
 ## 编写和发布
 
@@ -38,3 +40,5 @@ App 会下载并检查 Skill 文件的路径、数量和 `SKILL.md`。安装 Ski
 上述办公 Skill 需按用户选定的运行环境检查 Python、Node、LibreOffice 等依赖。商店可安装并读取 Skill，不代表任一环境都能直接执行所有脚本。完成文件后应通过 `export_file` 导入 App 产物库；多环境时使用目标环境对应的工具。
 
 Skill 已安装后可以在「我的 Skill」中查看文件。仓库发布更新时，当前版本不会自动覆盖用户的本地修改。
+
+Drama Skills 和 shuohao-skills 的商店条目指向各自上游仓库的固定提交，安装时直接从上游下载，不在本仓库复制文件。文字创作使用当前 Agent 模型；运行脚本时，需在 Agent 关联的环境中按条目说明准备 Python、Node.js 或 FFmpeg。实际生成图片、视频、配音和配乐时，还需用户自行配置相应的生成服务。两套 Skill 的项目数据格式不同，建议同一短剧项目选择一套流程。

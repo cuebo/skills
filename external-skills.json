@@ -1,3 +1,142 @@
 {
-  "skills": []
+  "skills": [
+    {
+      "id": "character-refs",
+      "name": "角色参考图",
+      "description": "根据角色描述生成一致的参考图；需 Node.js，并配置 ComfyUI、出图 API 或其他出图方式。来源：shuohao-skills。",
+      "fileCount": 17,
+      "sourceURL": "https://github.com/eternityspring/shuohao-skills/tree/8af10e0ea1a550e4575666884f4deef780bf38ff/skills/character-refs"
+    },
+    {
+      "id": "novel-art",
+      "name": "短剧美术设定",
+      "description": "整理场景与道具设定、一致性锚点和出图提示词；脚本需 Node.js，不直接出图。来源：shuohao-skills。",
+      "fileCount": 15,
+      "sourceURL": "https://github.com/eternityspring/shuohao-skills/tree/8af10e0ea1a550e4575666884f4deef780bf38ff/skills/novel-art",
+      "version": "2.0.0"
+    },
+    {
+      "id": "novel-characters",
+      "name": "短剧角色设定",
+      "description": "拆解人物并生成角色卡与形象、音色提示词；脚本需 Node.js，不直接出图。来源：shuohao-skills。",
+      "fileCount": 17,
+      "sourceURL": "https://github.com/eternityspring/shuohao-skills/tree/8af10e0ea1a550e4575666884f4deef780bf38ff/skills/novel-characters"
+    },
+    {
+      "id": "novel-outline",
+      "name": "小说改编大纲",
+      "description": "把小说改编成短剧方案、人物表和分集梗概；脚本需 Node.js。来源：shuohao-skills。",
+      "fileCount": 12,
+      "sourceURL": "https://github.com/eternityspring/shuohao-skills/tree/8af10e0ea1a550e4575666884f4deef780bf38ff/skills/novel-outline",
+      "version": "2.0.0"
+    },
+    {
+      "id": "novel-script",
+      "name": "短剧剧本写作",
+      "description": "按场次和动作、台词节拍写分集剧本并校验时长；脚本需 Node.js。来源：shuohao-skills。",
+      "fileCount": 14,
+      "sourceURL": "https://github.com/eternityspring/shuohao-skills/tree/8af10e0ea1a550e4575666884f4deef780bf38ff/skills/novel-script",
+      "version": "2.0.0"
+    },
+    {
+      "id": "novel-staging",
+      "name": "短剧开场站位",
+      "description": "为每场戏安排人物站位和走位句，生成可调整的报告；脚本需 Node.js。来源：shuohao-skills。",
+      "fileCount": 16,
+      "sourceURL": "https://github.com/eternityspring/shuohao-skills/tree/8af10e0ea1a550e4575666884f4deef780bf38ff/skills/novel-staging",
+      "version": "1.0.1"
+    },
+    {
+      "id": "novel-storyboard",
+      "name": "短剧分镜制作",
+      "description": "把剧本拆成镜头、首帧提示词和视频投产包；脚本需 Node.js，实际出图需额外生成服务。来源：shuohao-skills。",
+      "fileCount": 22,
+      "sourceURL": "https://github.com/eternityspring/shuohao-skills/tree/8af10e0ea1a550e4575666884f4deef780bf38ff/skills/novel-storyboard",
+      "version": "2.0.0"
+    },
+    {
+      "id": "short-drama",
+      "name": "短剧项目管理",
+      "description": "统筹短剧项目、阶段进度与创作台；脚本需 Python 3.9+，写作使用当前 Agent 模型。来源：Drama Skills。",
+      "fileCount": 23,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama"
+    },
+    {
+      "id": "short-drama-assets",
+      "name": "短剧视觉设定",
+      "description": "从剧本整理人物、造型、场景、道具和声线设定；无需额外生成模型。来源：Drama Skills。",
+      "fileCount": 6,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama-assets"
+    },
+    {
+      "id": "short-drama-breakdown",
+      "name": "短剧对标拆解",
+      "description": "分析参考视频的节奏与镜头并反推制作文档；脚本需 Python 3.9+、FFmpeg 和 FFprobe。来源：Drama Skills。",
+      "fileCount": 8,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama-breakdown"
+    },
+    {
+      "id": "short-drama-develop",
+      "name": "短剧开发与大纲",
+      "description": "从创意或原著制定短剧改编方案和分集大纲；校验脚本需 Python 3.9+。来源：Drama Skills。",
+      "fileCount": 30,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama-develop"
+    },
+    {
+      "id": "short-drama-edit",
+      "name": "短剧剪辑成片",
+      "description": "编写剪辑单并渲染视频；需 Python 3.9+、FFmpeg 和 FFprobe，复杂字幕可选 Node.js。来源：Drama Skills。",
+      "fileCount": 26,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama-edit"
+    },
+    {
+      "id": "short-drama-image-prompts",
+      "name": "短剧图片提示词",
+      "description": "为角色、场景、道具和镜头写生图提示词；只写文本，不调用出图服务。来源：Drama Skills。",
+      "fileCount": 6,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama-image-prompts"
+    },
+    {
+      "id": "short-drama-novel-analyze",
+      "name": "短剧原著分析",
+      "description": "拆解小说情节、人物演进和分集候选；脚本需 Python 3.9+。来源：Drama Skills。",
+      "fileCount": 7,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama-novel-analyze"
+    },
+    {
+      "id": "short-drama-produce",
+      "name": "短剧素材生成",
+      "description": "预览确认后调用外部接口生成图像、视频、配音和配乐；需 Python 3.9+ 及相应服务凭据。来源：Drama Skills。",
+      "fileCount": 6,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama-produce"
+    },
+    {
+      "id": "short-drama-review",
+      "name": "短剧独立审查",
+      "description": "检查剧本、设定、提示词和分镜的连贯性，输出问题单；不调用生成服务。来源：Drama Skills。",
+      "fileCount": 9,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama-review"
+    },
+    {
+      "id": "short-drama-storyboard",
+      "name": "短剧分镜设计",
+      "description": "把剧本和视觉设定拆为镜头表与首尾帧提示词；只写文本，不调用出图服务。来源：Drama Skills。",
+      "fileCount": 9,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama-storyboard"
+    },
+    {
+      "id": "short-drama-video-prompts",
+      "name": "短剧视频提示词",
+      "description": "为分镜编写逐镜视频动态与运镜提示词；只写文本，不调用视频生成服务。来源：Drama Skills。",
+      "fileCount": 12,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama-video-prompts"
+    },
+    {
+      "id": "short-drama-write",
+      "name": "短剧分集剧本",
+      "description": "创作或修改单集短剧剧本；格式校验脚本需 Python 3.9+。来源：Drama Skills。",
+      "fileCount": 8,
+      "sourceURL": "https://github.com/zenstory-ai/drama-skills/tree/9d5406fe11249a76aa4039c819e1b9f8d6ee245c/skills/short-drama-write"
+    }
+  ]
 }
