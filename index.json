@@ -50,6 +50,14 @@
       "version": "1.0.0"
     },
     {
+      "id": "scrapling-official",
+      "name": "Scrapling",
+      "description": "Scrape web pages using Scrapling with HTTP requests, stealth browsers, JavaScript rendering, browser actions, API response capture, concurrent spiders, and adaptive parsing. Use when asked to scrape, crawl, or extract data from websites; web_fetch fails; the site has anti-bot protections; write Python code to scrape/crawl; or write spiders.",
+      "path": "scrapling-official",
+      "fileCount": 26,
+      "version": "0.5.2"
+    },
+    {
       "id": "screenshot-device-frame",
       "name": "Screenshot Device Frame",
       "description": "把手机/平板截图套进 iPhone、iPad、MacBook 机壳，生成 App Store 预览图或社媒配图。当用户要给截图加苹果手机外壳、做带设备的展示图、或需要透明/渐变背景的成品图时使用。",
