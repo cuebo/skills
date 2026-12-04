@@ -42,6 +42,14 @@
       "version": "1.0.0"
     },
     {
+      "id": "fnos-cli",
+      "name": "飞牛 fnOS 管理",
+      "description": "使用 fnos-cli 授权并管理 fnOS 设备的文件、照片、应用、Docker、下载、日志、监控、网络、存储、用户和百度网盘。用户提到 fnOS、飞牛系统或国内版设备时使用；不适用于国际版设备或 Media API。",
+      "path": "fnos-cli",
+      "fileCount": 45,
+      "version": "0.7.0"
+    },
+    {
       "id": "pdf",
       "name": "PDF 文档",
       "description": "阅读、提取、创建、合并、拆分、填写和 OCR 处理 PDF；按实际运行环境选择工具并核验成品。",

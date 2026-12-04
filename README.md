@@ -15,6 +15,7 @@
 | [`screenshot-device-frame`](screenshot-device-frame/) | 把手机/平板截图套进 iPhone、iPad、MacBook 机壳，生成 App Store 预览图或社媒配图 |
 | [`scrapling-official`](scrapling-official/) | Scrapling 官方网页采集 Skill 的 Cuebo 适配版；按需读取抓取、解析、爬取文档与示例，需在关联运行环境另装 Scrapling |
 | [`douyin-open-cli`](douyin-open-cli/) | 抖音开放平台 CLI 官方 Skill 的 Cuebo 适配版；支持扫码授权、作品、评论、搜索及 AI 分身，需在选定运行环境另装 CLI |
+| [`fnos-cli`](fnos-cli/) | 飞牛官方 fnos-cli Skill v0.7.0 的 Cuebo 适配版；管理文件、照片、应用、Docker、下载、监控、存储和用户，需在选定运行环境安装官方 CLI 并单独授权 |
 | [`drama-skills`](drama-skills/) | 一个 Skill 入口整合 Drama Skills 的 12 个短剧制作阶段；MIT 许可证 |
 | [`shuohao-skills`](shuohao-skills/) | 一个 Skill 入口整合 shuohao-skills 的 7 个小说改编与短剧制作阶段；Apache-2.0 许可证 |
 

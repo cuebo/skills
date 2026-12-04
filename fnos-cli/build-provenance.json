@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "version": "0.7.0",
+  "commit": "998e0dfd0c93515e36b0ff0d8647b9c51fd67ba7",
+  "sourceSha256": "9550b92c47b9528f556e8be9eb6039250770dbfa3a548450e1940d86e5c9f0b0",
+  "binaries": {
+    "darwin-arm64": {
+      "target": "aarch64-apple-darwin",
+      "file": "bin/trim-cli-darwin-arm64",
+      "version": "0.7.0",
+      "sha256": "b8d2cac1e273979cb7df7214eef9661f150f44a23b2124bf3d0b10358dea649f"
+    },
+    "darwin-x64": {
+      "target": "x86_64-apple-darwin",
+      "file": "bin/trim-cli-darwin-x64",
+      "version": "0.7.0",
+      "sha256": "85feeacf40d3f48d6f6217f2f56eec299e392012fdb22712848a827550a6f695"
+    },
+    "linux-arm64": {
+      "target": "aarch64-unknown-linux-gnu",
+      "file": "bin/trim-cli-linux-arm64",
+      "version": "0.7.0",
+      "sha256": "f4ab12d894fcbf328733b4d3ed0fa4cda604b2f3627d65d83e369f8e0f81fb93"
+    },
+    "linux-x64": {
+      "target": "x86_64-unknown-linux-gnu",
+      "file": "bin/trim-cli-linux-x64",
+      "version": "0.7.0",
+      "sha256": "6d4d110cf3aedc0e5d5c6df305de1c0e9b4342547a8f2294fce4e63e135aea38"
+    },
+    "windows-arm64": {
+      "target": "aarch64-pc-windows-gnullvm",
+      "file": "bin/trim-cli-windows-arm64.exe",
+      "version": "0.7.0",
+      "sha256": "e9337a08777f0a5a88e401a72a6d457931b50ac310d854441c7ff0e14b60c481"
+    },
+    "windows-x64": {
+      "target": "x86_64-pc-windows-gnullvm",
+      "file": "bin/trim-cli-windows-x64.exe",
+      "version": "0.7.0",
+      "sha256": "30abdf3e074118d5e27063e21c5c2dc6e82a285ad591d577f8f47017da3fb242"
+    }
+  }
+}
