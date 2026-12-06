@@ -7,7 +7,7 @@
       "description": "在 Cuebo Agent 已关联的运行环境中使用 asc CLI 查询和管理 App Store Connect。适用于查询 App、构建、TestFlight、审核、评价或报表，以及查找正确命令和认证排障；运行前需在该环境安装 asc 并配置 Apple API 凭据。",
       "path": "asc-cli-usage",
       "fileCount": 4,
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "id": "deep-research",

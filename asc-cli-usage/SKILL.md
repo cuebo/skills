@@ -1,7 +1,7 @@
 ---
 name: asc-cli-usage
 title: App Store Connect CLI
-version: 1.0.0
+version: 1.0.1
 description: 在 Cuebo Agent 已关联的运行环境中使用 asc CLI 查询和管理 App Store Connect。适用于查询 App、构建、TestFlight、审核、评价或报表，以及查找正确命令和认证排障；运行前需在该环境安装 asc 并配置 Apple API 凭据。
 ---
 
@@ -12,9 +12,31 @@ description: 在 Cuebo Agent 已关联的运行环境中使用 asc CLI 查询和
 ## 在 Cuebo 中运行
 
 1. 使用当前 Agent 已关联且由用户选择的运行环境（本机 Linux、SSH 或云沙箱），并确认已启用该环境的命令能力。不要因为另一台设备安装了 `asc` 就切换环境。若没有可用环境，说明需要关联一个可以运行 `asc` 的环境；不要假称 Skill 能直接向 Apple 发请求。
-2. 先在该环境运行 `command -v asc` 和 `asc --version`。若 CLI 不存在，说明缺少依赖；若用户要求安装，先确认该环境的操作系统和架构，再按 [asc 官方安装说明](https://github.com/rorkai/App-Store-Connect-CLI)选择对应方法并核对版本。不要在不受支持的环境直接套用 macOS 安装命令。
+2. 先在该环境运行 `command -v asc` 和 `asc version`。若找不到命令，按下方“获取 asc 命令”在**同一个环境**安装并验证；不要把 Mac 上已安装当作 iSH 或 SSH 主机也已安装。
 3. 认证凭据属于执行 `asc` 的环境。先检查 `asc auth status`；需要新建认证时按该版本的 `asc auth login --help` 操作。Apple 的 `.p8` 私钥、JWT、密码和验证码不得写入 Skill、对话、命令输出或仓库。私钥应留在运行环境的受保护存储中；不要把它从其他环境复制过来作为默认做法。Apple Account 网页会话与 ASC API Key 是不同的认证方式。
 4. 不需要同步 Skill 文件就能执行本文中的 `asc` 命令。只有要在环境中使用 Skill 自带的文件时才调用 `skill_sync`；同步只复制文件，不会执行脚本。
+
+## 获取 asc 命令
+
+先在当前选定环境运行 `uname -s`、`uname -m`，再按系统选择安装方式。以下命令在该环境的命令工具里执行，**不是**放进 `SKILL.md` 自动运行。先检查现有安装，避免重复覆盖：
+
+```sh
+command -v asc
+asc version
+```
+
+- **macOS SSH 主机**：已有 Homebrew 时运行 `brew install asc`。没有 Homebrew 时可用下方官方安装脚本。
+- **macOS、Linux SSH 主机或云沙箱**：官方安装脚本支持 `x86_64/amd64` 和 `arm64/aarch64`。确认有 `bash`、`curl`，以及 `shasum` 或 `sha256sum` 后运行：
+
+```sh
+curl -fsSL https://asccli.sh/install | bash
+```
+
+该脚本从 [上游 GitHub Releases](https://github.com/rorkai/App-Store-Connect-CLI/releases) 下载对应系统和架构的二进制文件，并核对发布包 SHA-256；校验失败就停止，不设置 `ASC_INSTALL_INSECURE=1` 绕过。默认安装到 `$HOME/.local/bin`；若安装成功但找不到命令，先在本次执行环境运行 `export PATH="$HOME/.local/bin:$PATH"`，后续命令继续使用相同环境。需要固定版本或不想运行脚本时，从 Releases 下载目标版本二进制及校验文件，核对 SHA-256 后放入该环境的 PATH。
+
+- **iSH 本机 Linux**：先实际检查 `uname`、`bash`、`curl`、校验工具和 `asc` 二进制能否启动。iSH 对 Linux 程序的兼容与性能不能仅凭架构推断；安装或 `asc version` 失败时说明具体错误，不静默改到另一台主机执行。用户选定 SSH 或云沙箱后，再在新环境按上述步骤安装。
+
+最后在同一环境依次运行 `command -v asc`、`asc version`、`asc --help`。这只证明 CLI 可执行；`asc auth status` 和一次用户要求范围内的只读查询成功后，才能说 ASC 连接已打通。上游安装方法以 [asc 项目 README](https://github.com/rorkai/App-Store-Connect-CLI#quick-start) 为准。
 
 ## 选择命令
 
