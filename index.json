@@ -2,6 +2,14 @@
   "schemaVersion": 1,
   "skills": [
     {
+      "id": "asc-cli-usage",
+      "name": "App Store Connect CLI",
+      "description": "在 Cuebo Agent 已关联的运行环境中使用 asc CLI 查询和管理 App Store Connect。适用于查询 App、构建、TestFlight、审核、评价或报表，以及查找正确命令和认证排障；运行前需在该环境安装 asc 并配置 Apple API 凭据。",
+      "path": "asc-cli-usage",
+      "fileCount": 4,
+      "version": "1.0.0"
+    },
+    {
       "id": "deep-research",
       "name": "Deep Research",
       "description": "Use when the user needs multi-source research with citation tracking, evidence persistence, and structured report generation. Triggers on \"deep research\", \"comprehensive analysis\", \"research report\", \"compare X vs Y\", \"analyze trends\", or \"state of the art\". Not for simple lookups, debugging, or questions answerable with 1-2 searches.",
