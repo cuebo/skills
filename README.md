@@ -13,11 +13,26 @@
 | [`doc-coauthoring`](doc-coauthoring/) | 方案、PRD 和规格说明的协作写作与读者检查；借鉴 Anthropic 工作流 |
 | [`deep-research`](deep-research/) | 基于 [199 Biotechnologies 原版](https://github.com/199-biotechnologies/claude-deep-research-skill)的兼容版；多来源研究、证据记录和报告校验 |
 | [`screenshot-device-frame`](screenshot-device-frame/) | 把手机/平板截图套进 iPhone、iPad、MacBook 机壳，生成 App Store 预览图或社媒配图 |
+| [`peekaboo`](https://github.com/openclaw/Peekaboo/tree/v4.9.12/skills/peekaboo) | Peekaboo 官方 Skill，通过 SSH 查看和操作 Mac 应用窗口、回传截图。见 [Mac 配置](#peekaboo)。 |
 | [`scrapling-official`](scrapling-official/) | Scrapling 官方网页采集 Skill 的 Cuebo 适配版；按需读取抓取、解析、爬取文档与示例，需在关联运行环境另装 Scrapling |
 | [`asc-cli-usage`](asc-cli-usage/) | App Store Connect `asc` CLI 使用指南的 Cuebo 适配版；查询构建、TestFlight、审核等状态，需在选定运行环境另装 CLI 并配置 Apple 凭据 |
 | [`fnos-cli`](fnos-cli/) | 飞牛官方 fnos-cli Skill v0.7.0 的 Cuebo 适配版；管理文件、照片、应用、Docker、下载、监控、存储和用户，需在选定运行环境安装官方 CLI 并单独授权 |
 | [`drama-skills`](drama-skills/) | 一个 Skill 入口整合 Drama Skills 的 12 个短剧制作阶段；MIT 许可证 |
 | [`shuohao-skills`](shuohao-skills/) | 一个 Skill 入口整合 shuohao-skills 的 7 个小说改编与短剧制作阶段；Apache-2.0 许可证 |
+
+## Peekaboo
+
+商店直接下载 [Peekaboo v4.9.12 随附的官方 Skill](https://github.com/openclaw/Peekaboo/blob/v4.9.12/skills/peekaboo/SKILL.md)。安装 Skill 只会添加操作指南。
+
+1. 在目标 Mac 上按[官方安装指南](https://github.com/openclaw/Peekaboo/blob/v4.9.12/docs/install.md)安装 CLI 和 Peekaboo.app。保持桌面已登录且可操作，启动 Peekaboo.app，在「系统设置 → 隐私与安全性」中为它开启「辅助功能」和「屏幕与系统音频录制」。
+2. 在 Cuebo 中给 Agent 关联这台 Mac 的 SSH 环境并启用 `peekaboo`。用同一 SSH 账号执行下面的检查。若 CLI 不在 SSH 的搜索路径中，请使用它的绝对路径。
+
+   ```sh
+   peekaboo --version
+   peekaboo permissions status --bridge-socket "$HOME/Library/Application Support/Peekaboo/bridge.sock"
+   ```
+
+3. 试着问「用 Peekaboo 查看这台 Mac 上的计算器，只把计算器窗口的截图发给我」。使用 App 持有的权限时，观察和操作命令都指定上面的 `--bridge-socket`。截图保存在远端工作目录后，用同一环境的 `export_file_from_environment` 将文件导入对话产物库。
 
 ## 编写和发布
 

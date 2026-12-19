@@ -58,6 +58,13 @@
       "version": "1.0.0"
     },
     {
+      "id": "peekaboo",
+      "name": "Peekaboo · Mac 桌面操作",
+      "description": "通过已关联的 Mac SSH 环境查看应用窗口、读取控件、点击、输入和截图。使用 Peekaboo 官方 Skill，需在 Mac 上安装 CLI 和 Peekaboo.app，并授予辅助功能和录屏权限。",
+      "fileCount": 1,
+      "sourceURL": "https://github.com/openclaw/Peekaboo/tree/v4.9.12/skills/peekaboo"
+    },
+    {
       "id": "pptx",
       "name": "PPTX 演示文稿",
       "description": "创建、阅读或修改 PowerPoint 演示文稿，并检查内容、文件结构和页面效果；适用于 PPTX、POTX、幻灯片和演示稿任务。",
