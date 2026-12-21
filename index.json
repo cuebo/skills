@@ -97,6 +97,14 @@
       "version": "1.0.0"
     },
     {
+      "id": "stock-research",
+      "name": "股票研究",
+      "description": "研究 A 股、港股、美股上市公司的业务、财报、同行估值与投资逻辑变化；获取免费渠道的数据，核对公告原文，输出带来源、数据口径、估值假设和跟踪清单的研究报告。适用于个股研究、财报解读、公司对比和研究观点复盘。",
+      "path": "stock-research",
+      "fileCount": 5,
+      "version": "1.0.0"
+    },
+    {
       "id": "xlsx",
       "name": "Excel 表格",
       "description": "读取、清洗、创建和编辑 XLSX、XLSM、CSV、TSV 表格，处理公式、格式与图表并核验结果。",

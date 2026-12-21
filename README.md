@@ -12,6 +12,7 @@
 | [`xlsx`](xlsx/) | 电子表格处理、公式重算与结果检查；改编自 Anthropic |
 | [`doc-coauthoring`](doc-coauthoring/) | 方案、PRD 和规格说明的协作写作与读者检查；借鉴 Anthropic 工作流 |
 | [`deep-research`](deep-research/) | 基于 [199 Biotechnologies 原版](https://github.com/199-biotechnologies/claude-deep-research-skill)的兼容版；多来源研究、证据记录和报告校验 |
+| [`stock-research`](stock-research/) | 股票研究；免费渠道获取 A 股、港美股日线与财报，保留来源与口径，输出公司分析、情景估值和观点跟踪；需在选定环境安装 Python 数据依赖 |
 | [`screenshot-device-frame`](screenshot-device-frame/) | 把手机/平板截图套进 iPhone、iPad、MacBook 机壳，生成 App Store 预览图或社媒配图 |
 | [`peekaboo`](https://github.com/openclaw/Peekaboo/tree/v4.9.12/skills/peekaboo) | Peekaboo 官方 Skill，通过 SSH 查看和操作 Mac 应用窗口、回传截图。见 [Mac 配置](#peekaboo)。 |
 | [`scrapling-official`](scrapling-official/) | Scrapling 官方网页采集 Skill 的 Cuebo 适配版；按需读取抓取、解析、爬取文档与示例，需在关联运行环境另装 Scrapling |
